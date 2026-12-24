@@ -1,0 +1,1 @@
+import{readdirSync,readFileSync,writeFileSync}from"fs";let f=readdirSync("/input")[0],k=r=>(r.split("\t")[1]||"").replace(/\d+/g,n=>n.replace(/^0+/,"").padStart(99,"0"));writeFileSync("/output/"+f.replace(/in$/,"out"),readFileSync("/input/"+f,"utf8").split("\n").filter(r=>r).sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0).join("\n")+"\n")
